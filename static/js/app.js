@@ -25,6 +25,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnDeselect = document.getElementById('btn-deselect');
     const btnTweetSubmit = document.getElementById('btn-tweet-submit');
     const btnExport = document.getElementById('btn-export');
+    const btnThemeToggle = document.getElementById('btn-theme-toggle');
+    const sunIcon = btnThemeToggle.querySelector('.sun-icon');
+    const moonIcon = btnThemeToggle.querySelector('.moon-icon');
 
     // State
     let releasesData = [];
@@ -39,6 +42,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize Lucide Icons
     lucide.createIcons();
+
+    // Theme Switcher Initialization & Event Listener
+    const isLight = document.body.classList.contains('light-theme');
+    if (isLight) {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+    } else {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+    }
+
+    btnThemeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('light-theme');
+        const activeTheme = document.body.classList.contains('light-theme');
+        
+        if (activeTheme) {
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+            localStorage.setItem('theme', 'light');
+        } else {
+            sunIcon.classList.add('hidden');
+            moonIcon.classList.remove('hidden');
+            localStorage.setItem('theme', 'dark');
+        }
+    });
 
     // Set time/date for Tweet preview
     updateTweetTime();

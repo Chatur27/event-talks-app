@@ -1132,3 +1132,202 @@ body {
         justify-content: space-between;
     }
 }
+
+/* Theme Toggle Button Style */
+.btn-theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    width: 38px;
+    height: 38px;
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-theme-toggle i {
+    width: 18px;
+    height: 18px;
+}
+
+/* Light Theme Variables Overrides */
+body.light-theme {
+    --bg-base: #f8fafc;
+    --bg-surface: rgba(255, 255, 255, 0.75);
+    --bg-surface-solid: #ffffff;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --border-hover: rgba(14, 165, 233, 0.3);
+    --border-active: rgba(14, 165, 233, 0.8);
+    
+    --primary: #0ea5e9;
+    --primary-glow: rgba(14, 165, 233, 0.1);
+    --primary-hover: #0284c7;
+    
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+}
+
+/* Adjustments for Light Theme Specific Elements */
+body.light-theme .app-background {
+    background-color: #f1f5f9;
+}
+
+body.light-theme .glow-sphere {
+    opacity: 0.07;
+}
+
+body.light-theme .btn-refresh {
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+body.light-theme .btn-refresh:hover {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+}
+
+body.light-theme .btn-theme-toggle:hover {
+    background: rgba(0, 0, 0, 0.03);
+    color: var(--text-primary);
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .btn-export:hover {
+    background: rgba(0, 0, 0, 0.03);
+    color: var(--text-primary);
+    border-color: rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .search-input-wrapper input {
+    background: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+body.light-theme .search-input-wrapper input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(14, 165, 233, 0.15);
+}
+
+body.light-theme .release-group-card {
+    box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .release-card-header {
+    background: rgba(0, 0, 0, 0.01);
+}
+
+body.light-theme .release-date-badge {
+    background: rgba(0, 0, 0, 0.05);
+    color: #475569;
+}
+
+body.light-theme .release-card-content h3,
+body.light-theme .release-card-content h4 {
+    color: #1e293b;
+}
+
+body.light-theme .release-card-content code {
+    background: rgba(0, 0, 0, 0.04);
+    color: #0f172a;
+}
+
+body.light-theme .release-card-content pre {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+body.light-theme .release-card-content pre code {
+    color: #0f172a;
+}
+
+body.light-theme .selectable-update:hover {
+    background: rgba(14, 165, 233, 0.04);
+}
+
+body.light-theme .selectable-update.selected {
+    background: rgba(14, 165, 233, 0.08);
+}
+
+/* Light Theme Twitter/X Composer Overrides */
+body.light-theme .mock-x-card {
+    background: #ffffff;
+    border: 1px solid #cfd9de;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .x-user-name {
+    color: #0f1419;
+}
+
+body.light-theme .x-user-handle {
+    color: #536471;
+}
+
+body.light-theme .x-card-body textarea {
+    color: #0f1419;
+}
+
+body.light-theme .x-card-footer {
+    border-top: 1px solid #eff3f4;
+}
+
+body.light-theme .x-time-date {
+    color: #536471;
+}
+
+body.light-theme .ring-bg {
+    stroke: rgba(0, 0, 0, 0.06);
+}
+
+body.light-theme .composer-instructions {
+    background: rgba(29, 155, 240, 0.04);
+    border-color: rgba(29, 155, 240, 0.12);
+}
+
+body.light-theme .btn-copy-card {
+    color: var(--text-muted);
+}
+
+body.light-theme .btn-copy-card:hover {
+    color: var(--primary);
+    background: rgba(14, 165, 233, 0.05);
+}
+
+body.light-theme .btn-copy-card.copied {
+    color: var(--success);
+    background: rgba(16, 185, 129, 0.05);
+}
+
+body.light-theme .btn-secondary:hover {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+body.light-theme .composer-placeholder {
+    color: #475569;
+}
+
+body.light-theme .placeholder-icon {
+    background: rgba(0, 0, 0, 0.02);
+    color: #64748b;
+}
+
+body.light-theme .toggle-switch {
+    color: #475569;
+}
+
+body.light-theme .slider {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+

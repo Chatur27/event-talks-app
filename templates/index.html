@@ -21,6 +21,17 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body class="dark-theme">
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+            if (savedTheme === 'light' || (!savedTheme && systemPrefersLight)) {
+                document.body.className = "light-theme";
+            } else {
+                document.body.className = "dark-theme";
+            }
+        })();
+    </script>
     <div class="app-background">
         <div class="glow-sphere glow-1"></div>
         <div class="glow-sphere glow-2"></div>
@@ -48,6 +59,10 @@
                     <span>Updated:</span>
                     <strong id="last-updated">Checking...</strong>
                 </div>
+                <button class="btn-theme-toggle" id="btn-theme-toggle" title="Toggle Light/Dark Theme">
+                    <i data-lucide="sun" class="sun-icon hidden"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                </button>
                 <button class="btn-export" id="btn-export" title="Export Releases to CSV">
                     <i data-lucide="download"></i>
                     <span>Export CSV</span>
