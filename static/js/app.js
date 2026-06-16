@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const charCountEl = document.getElementById('char-count');
     const btnDeselect = document.getElementById('btn-deselect');
     const btnTweetSubmit = document.getElementById('btn-tweet-submit');
+    const btnExport = document.getElementById('btn-export');
 
     // State
     let releasesData = [];
@@ -50,6 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btnRetry.addEventListener('click', () => fetchReleases(true));
     btnDeselect.addEventListener('click', deselectCurrent);
     searchInput.addEventListener('input', filterReleases);
+    btnExport.addEventListener('click', exportToCSV);
     
     // Composer update listeners
     tweetTextarea.addEventListener('input', handleTweetManualEdit);
@@ -169,6 +171,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     ${contentHtml}
                 </div>
                 <div class="release-card-footer">
+                    <button class="btn-copy-card" title="Copy release notes to clipboard">
+                        <i data-lucide="copy"></i>
+                        <span>Copy Notes</span>
+                    </button>
                     <a href="${escapeHtml(release.link)}" target="_blank" rel="noopener noreferrer" class="release-link">
                         <span>Original Feed Link</span>
                         <i data-lucide="external-link"></i>
@@ -177,6 +183,13 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
             
             releasesList.appendChild(card);
+            
+            // Attach copy event to button
+            const btnCopy = card.querySelector('.btn-copy-card');
+            btnCopy.addEventListener('click', (e) => {
+                e.stopPropagation();
+                copyCardContent(card, btnCopy);
+            });
             
             // Post-process the content of the card to make updates selectable
             makeContentSelectable(card.querySelector('.release-card-content'), release.link);
@@ -396,5 +409,96 @@ document.addEventListener('DOMContentLoaded', () => {
              .replace(/>/g, "&gt;")
              .replace(/"/g, "&quot;")
              .replace(/'/g, "&#039;");
+    }
+
+    // Utility: Copy entire card's text to clipboard
+    function copyCardContent(cardElement, buttonElement) {
+        const contentArea = cardElement.querySelector('.release-card-content');
+        const textToCopy = contentArea.innerText || contentArea.textContent || "";
+        
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const icon = buttonElement.querySelector('i');
+            const label = buttonElement.querySelector('span');
+            
+            buttonElement.classList.add('copied');
+            buttonElement.title = "Copied!";
+            icon.setAttribute('data-lucide', 'check');
+            label.textContent = "Copied!";
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                buttonElement.classList.remove('copied');
+                buttonElement.title = "Copy release notes to clipboard";
+                icon.setAttribute('data-lucide', 'copy');
+                label.textContent = "Copy Notes";
+                lucide.createIcons();
+            }, 2000);
+        }).catch(err => {
+            console.error('Could not copy text: ', err);
+        });
+    }
+
+    // Utility: Export all releases (or filtered ones) to CSV
+    function exportToCSV() {
+        if (!releasesData || releasesData.length === 0) {
+            alert("No data available to export.");
+            return;
+        }
+
+        const query = searchInput.value.toLowerCase().trim();
+        let exportList = releasesData;
+        
+        if (query) {
+            exportList = releasesData.filter(release => {
+                const title = release.title.toLowerCase();
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = release.content;
+                const contentText = tempDiv.textContent.toLowerCase();
+                return title.includes(query) || contentText.includes(query);
+            });
+        }
+
+        if (exportList.length === 0) {
+            alert("No matching records found to export.");
+            return;
+        }
+
+        const escapeCsv = (str) => {
+            if (str === null || str === undefined) return '""';
+            const cleanStr = String(str).replace(/"/g, '""');
+            return `"${cleanStr}"`;
+        };
+
+        let csvContent = "Date,Title,URL,Description\n";
+
+        exportList.forEach(release => {
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = release.content;
+            let plainText = tempDiv.innerText || tempDiv.textContent || "";
+            plainText = plainText.trim();
+
+            csvContent += `${escapeCsv(release.display_date)},${escapeCsv(release.title)},${escapeCsv(release.link)},${escapeCsv(plainText)}\n`;
+        });
+
+        try {
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            
+            link.setAttribute("href", url);
+            
+            const filename = query ? `bigquery_releases_filtered_${new Date().toISOString().slice(0,10)}.csv` : `bigquery_releases_${new Date().toISOString().slice(0,10)}.csv`;
+            link.setAttribute("download", filename);
+            link.style.visibility = 'hidden';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            URL.revokeObjectURL(url);
+        } catch (error) {
+            console.error("CSV Export failed: ", error);
+            alert("Failed to export CSV file.");
+        }
     }
 });

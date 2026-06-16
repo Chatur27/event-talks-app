@@ -246,6 +246,37 @@ body {
     to { transform: rotate(360deg); }
 }
 
+/* Export button */
+.btn-export {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 10px 18px;
+    border-radius: var(--border-radius-sm);
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-export:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-export:active {
+    transform: translateY(1px);
+}
+
+.btn-export i {
+    width: 16px;
+    height: 16px;
+}
+
 /* Main Layout Grid */
 .main-layout {
     display: grid;
@@ -514,10 +545,42 @@ body {
 /* Link back to official docs */
 .release-card-footer {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
+    align-items: center;
     padding: 12px 24px;
     background: rgba(0, 0, 0, 0.1);
     border-top: 1px solid var(--border-color);
+}
+
+/* Copy Card Notes button in footer */
+.btn-copy-card {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 12px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    padding: 4px 8px;
+    border-radius: var(--border-radius-sm);
+}
+
+.btn-copy-card:hover {
+    color: var(--primary);
+    background: rgba(56, 189, 248, 0.05);
+}
+
+.btn-copy-card i {
+    width: 14px;
+    height: 14px;
+}
+
+.btn-copy-card.copied {
+    color: var(--success);
+    background: rgba(16, 185, 129, 0.05);
 }
 
 .release-link {
